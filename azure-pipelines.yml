@@ -26,3 +26,6 @@ steps:
  - script: |
     python -m pytest -v
    displayName: 'Run automated tests'
+   env:
+     DATABASE_URL: $(DATABASE_URL)
+     JWT_SECRET_KEY: $(JWT_SECRET_KEY)
