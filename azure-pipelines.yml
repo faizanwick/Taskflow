@@ -9,6 +9,9 @@ trigger:
 pool:
   name: "taskflow-pool"
 
+variables:
+  - group: taskflow-variable-group
+
 steps:
  - checkout: self
    displayName: "Checkout source code"
