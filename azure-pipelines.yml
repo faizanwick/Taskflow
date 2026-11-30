@@ -38,7 +38,7 @@ steps:
     containerRegistry: 'DockerHub-Connection'
     repository: 'faizanwick/taskflow-api'
     command: 'buildAndPush'
-    Dockerfile: '\azagent\_work\1\s\Dockerfile'
+    Dockerfile: 'Dockerfile'
     tags: |
       latest
       $(Build.BuildId)
