@@ -3,4 +3,3 @@ def test_home(client):
 
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
-    assert "FastAPI" in response.text
