@@ -10,10 +10,19 @@ pool:
   name: "taskflow-pool"
 
 steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+ - checkout: self
+   displayName: "Checkout source code"
 
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+ - script: |
+    python --version
+    python -m pip --version
+   displayName: "Verify python installation"
+
+ - script: |
+    python -m pip install --upgrade pip
+    python -m pip install -r requirements.txt
+   displayName: 'Install dependencies'
+
+ - script: |
+    python -m pytest -v
+   displayName: 'Run automated tests'
