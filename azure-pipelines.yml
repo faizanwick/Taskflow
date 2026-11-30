@@ -32,3 +32,13 @@ steps:
    env:
      DATABASE_URL: $(DATABASE_URL)
      JWT_SECRET_KEY: $(JWT_SECRET_KEY)
+ - task: Docker@2
+   displayName: "Build and Push Taskflow Image"
+   inputs:
+    containerRegistry: 'DockerHub-Connection'
+    repository: 'faizanwick/taskflow-api'
+    command: 'buildAndPush'
+    Dockerfile: '**/Dockerfile'
+    tags: |
+      latest
+      $(Build.BuildId)
