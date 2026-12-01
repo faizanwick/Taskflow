@@ -2,7 +2,7 @@
   "use strict";
 
   const TOKEN_STORAGE_KEY = "acess_token";
-  const API_BASE = "http://127.0.0.1:8000";
+  const API_BASE = "http://127.0.0.1:8080";
 
   function authErrorMessage(payload, status) {
     const detail = payload && payload.detail;
