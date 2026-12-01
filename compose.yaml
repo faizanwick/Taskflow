@@ -1,6 +1,7 @@
 services:
   taskflow-api:
-    build: .
+    image: faizanwick/taskflow-api:latest
+    pull_policy: always
     container_name: taskflow-container
     expose:
       - "8000"
@@ -19,7 +20,7 @@ services:
       POSTGRES_PASSWORD: ${DATABASE_PASS}
       POSTGRES_DB: task_manager_db
     expose:
-      - "5433"
+      - "5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
