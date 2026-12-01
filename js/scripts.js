@@ -2,7 +2,7 @@
   "use strict";
 
   const TOKEN_STORAGE_KEY = "acess_token";
-  const API_BASE = "http://127.0.0.1:8080";
+  const API_BASE = "http://localhost:8080";
 
   function authErrorMessage(payload, status) {
     const detail = payload && payload.detail;
@@ -22,7 +22,7 @@
         body: JSON.stringify(body)
       });
     } catch (_) {
-      throw new Error("Cannot reach the API. Make sure FastAPI is running on http://127.0.0.1:8000.");
+      throw new Error("Cannot reach the API. Make sure FastAPI is running on http://localhost:8080.");
     }
     let payload = null;
     try { payload = await response.json(); } catch (_) {}
