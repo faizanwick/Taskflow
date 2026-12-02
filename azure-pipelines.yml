@@ -1,4 +1,3 @@
-
 trigger:
 - main
 
@@ -20,8 +19,12 @@ steps:
     displayName: "Verify Docker installation"
 
   - script: |
+      cat > .env <<EOF
+      DATABASE_URL=$(DATABASE_URL)
+      JWT_SECRET_KEY=$(JWT_SECRET_KEY)
+      POSTGRES_PASSWORD=$(POSTGRES_PASSWORD)
+      EOF
+
       docker compose up --build -d
       docker compose logs --no-color --tail=100
-    displayName: "Build, start and review containers"
-    env:
-      POSTGRES_PASSWORD: $(POSTGRES_PASSWORD)
+    displayName: "Create environment and start containers"
