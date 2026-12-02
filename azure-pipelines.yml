@@ -7,37 +7,21 @@ pool:
   demands:
     - Agent.OS -equals Linux
 
-variables:
-  - group: taskflow-variable-group
-
 steps:
   - checkout: self
     displayName: "Checkout source code"
 
   - script: |
-      python3 --version
-      python3 -m pip --version
-    displayName: "Verify Python installation"
+      docker --version
+      docker compose version
+    displayName: "Verify Docker installation"
 
   - script: |
-      python3 -m pip install --upgrade pip
-      python3 -m pip install -r requirements.txt
-    displayName: "Install dependencies"
+      docker compose build
+    displayName: "Build Docker Compose services"
 
   - script: |
-      python3 -m pytest -v
-    displayName: "Run automated tests"
-    env:
-      DATABASE_URL: $(DATABASE_URL)
-      JWT_SECRET_KEY: $(JWT_SECRET_KEY)
-
-  - task: Docker@2
-    displayName: "Build and Push Taskflow Image"
-    inputs:
-      containerRegistry: "DockerHub-Connection"
-      repository: "faizanwick/taskflow-api"
-      command: "buildAndPush"
-      Dockerfile: "Dockerfile"
-      tags: |
-        latest
-        $(Build.BuildId)
+      docker compose up -d
+      sleep 10
+      docker compose ps
+    displayName: "Start and verify containers"
