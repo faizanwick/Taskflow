@@ -11,20 +11,34 @@ variables:
 
 steps:
   - checkout: self
-    displayName: "Checkout source code"
 
   - script: |
       docker --version
       docker compose version
-    displayName: "Verify Docker installation"
+    displayName: "Verify Docker"
 
+  # Build and push FastAPI image
+  - task: Docker@2
+    displayName: "Build and push API image"
+    inputs:
+      command: buildAndPush
+      containerRegistry: DockerHub-Connection
+      repository: faizanwick/taskflow-api
+      Dockerfile: Dockerfile
+      buildContext: .
+      tags: |
+        latest
+
+  # Create environment file and deploy
   - script: |
       cat > .env <<EOF
       DATABASE_URL=$(DATABASE_URL)
       JWT_SECRET_KEY=$(JWT_SECRET_KEY)
-      POSTGRES_PASSWORD=$(POSTGRES_PASSWORD)
+      DATABASE_PASS=$(DATABASE_PASS)
       EOF
 
-      docker compose up --build -d
+      docker compose pull
+      docker compose up -d
+      docker compose ps
       docker compose logs --no-color --tail=100
-    displayName: "Create environment and start containers"
+    displayName: "Pull and deploy containers"
