@@ -17,17 +17,17 @@ steps:
    displayName: "Checkout source code"
 
  - script: |
-    python --version
-    python -m pip --version
-   displayName: "Verify python installation"
+    python3 --version
+    python3 -m pip --version
+   displayName: "Verify python3 installation"
 
  - script: |
-    python -m pip install --upgrade pip
-    python -m pip install -r requirements.txt
+    python3 -m pip install --upgrade pip
+    python3 -m pip install -r requirements.txt
    displayName: 'Install dependencies'
 
  - script: |
-    python -m pytest -v
+    python3 -m pytest -v
    displayName: 'Run automated tests'
    env:
      DATABASE_URL: $(DATABASE_URL)
