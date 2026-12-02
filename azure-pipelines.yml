@@ -7,6 +7,9 @@ pool:
   demands:
     - Agent.OS -equals Linux
 
+variables:
+  - group: taskflow-variable-group
+
 steps:
   - checkout: self
     displayName: "Checkout source code"
@@ -21,7 +24,10 @@ steps:
     displayName: "Build Docker Compose services"
 
   - script: |
+      docker compose pull
       docker compose up -d
       sleep 10
       docker compose ps
     displayName: "Start and verify containers"
+    env:
+      POSTGRES_PASSWORD: $(POSTGRES_PASSWORD)
