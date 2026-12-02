@@ -20,14 +20,8 @@ steps:
     displayName: "Verify Docker installation"
 
   - script: |
-      docker compose build
-    displayName: "Build Docker Compose services"
-
-  - script: |
-      docker compose pull
-      docker compose up -d
-      sleep 10
-      docker compose ps
-    displayName: "Start and verify containers"
+      docker compose up --build -d
+      docker compose logs --no-color --tail=100
+    displayName: "Build, start and review containers"
     env:
       POSTGRES_PASSWORD: $(POSTGRES_PASSWORD)
