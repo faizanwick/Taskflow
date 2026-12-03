@@ -6,6 +6,7 @@ from fastapi.templating import Jinja2Templates
 
 app = FastAPI()
 
+
 app.mount("/css", StaticFiles(directory="css"), name="css")
 app.mount("/js", StaticFiles(directory="js"), name="js")
 app.mount("/assets", StaticFiles(directory="assets"), name="assets")
