@@ -8,7 +8,7 @@ parameters:
     type: string
     default: Taskflow-Ubuntu-Agent
     values:
-      - taskflow-windows-agent
+      - taskflow-window-agent
       - Taskflow-Ubuntu-Agent
       - Unknown Agent
       - Unknown Agent
