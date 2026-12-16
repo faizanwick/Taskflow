@@ -1,6 +1,6 @@
 
 trigger:
-  - pass
+  - main
 
 parameters:
   - name: selectedAgent
