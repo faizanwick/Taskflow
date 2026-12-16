@@ -1,6 +1,15 @@
 trigger:
 - main
 
+parameters:
+  - name: selectedAgent
+    displayName: Select Build Agent
+    type: string
+    default: taskflow-pool
+    values:
+      - taskflow-pool
+      - taskflow-pool-2
+
 pool:
   name: "taskflow-pool"
   demands:
