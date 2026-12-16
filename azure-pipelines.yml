@@ -1,53 +1,56 @@
+
 trigger:
-- main
+  - main
 
 parameters:
   - name: selectedAgent
     displayName: Select Build Agent
     type: string
-    default: taskflow-pool
+    default: Taskflow-Ubuntu-Agent
     values:
-      - taskflow-pool
-      - taskflow-pool-2
-
-pool:
-  name: "taskflow-pool"
-  demands:
-    - Agent.OS -equals Linux
+      - taskflow-windows-agent
+      - Taskflow-Ubuntu-Agent
 
 variables:
   - group: taskflow-variable-group
 
-steps:
-  - checkout: self
+jobs:
+  - job: BuildAndDeploy
+    displayName: Build and Deploy Taskflow
 
-  - script: |
-      docker --version
-      docker compose version
-    displayName: "Verify Docker"
+    pool:
+      name: taskflow-pool
+      demands:
+        - Agent.Name -equals ${{ parameters.selectedAgent }}
 
-  # Build and push FastAPI image
-  - task: Docker@2
-    displayName: "Build and push API image"
-    inputs:
-      command: buildAndPush
-      containerRegistry: DockerHub-Connection
-      repository: faizanwick/taskflow-api
-      Dockerfile: Dockerfile
-      buildContext: .
-      tags: |
-        latest
+    steps:
+      - checkout: self
 
-  # Create environment file and deploy
-  - script: |
-      cat > .env <<EOF
-      DATABASE_URL=$(DATABASE_URL)
-      JWT_SECRET_KEY=$(JWT_SECRET_KEY)
-      DATABASE_PASS=$(DATABASE_PASS)
-      EOF
+      - script: |
+          docker --version
+          docker compose version
+        displayName: Verify Docker
 
-      docker compose pull
-      docker compose up -d
-      docker compose ps
-      docker compose logs --no-color --tail=100
-    displayName: "Pull and deploy containers"
+      - task: Docker@2
+        displayName: Build and push API image
+        inputs:
+          command: buildAndPush
+          containerRegistry: DockerHub-Connection
+          repository: faizanwick/taskflow-api
+          Dockerfile: Dockerfile
+          buildContext: .
+          tags: |
+            latest
+
+      - script: |
+          cat > .env <<EOF
+          DATABASE_URL=$(DATABASE_URL)
+          JWT_SECRET_KEY=$(JWT_SECRET_KEY)
+          DATABASE_PASS=$(DATABASE_PASS)
+          EOF
+
+          docker compose pull
+          docker compose up -d
+          docker compose ps
+          docker compose logs --no-color --tail=100
+        displayName: Pull and deploy containers
