@@ -10,8 +10,8 @@ parameters:
     values:
       - taskflow-windows-agent
       - Taskflow-Ubuntu-Agent
-      - Taskflow-Ubuntu-Agent
-      - Taskflow-Ubuntu-Agent
+      - Unknown Agent
+      - Unknown Agent
 
 variables:
   - group: taskflow-variable-group
