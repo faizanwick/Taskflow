@@ -1,6 +1,6 @@
 
 trigger:
-  - main
+  - pass
 
 parameters:
   - name: selectedAgent
@@ -9,6 +9,8 @@ parameters:
     default: Taskflow-Ubuntu-Agent
     values:
       - taskflow-windows-agent
+      - Taskflow-Ubuntu-Agent
+      - Taskflow-Ubuntu-Agent
       - Taskflow-Ubuntu-Agent
 
 variables:
